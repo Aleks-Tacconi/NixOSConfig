@@ -21,7 +21,7 @@
       bind r source-file ~/.tmux.conf \; display-message "tmux config reloaded"
 
       set -g focus-events on
-      set -g allow-passthrough on
+      set -g allow-passthrough all
       set -g visual-activity off
       set -g automatic-rename on
       set -g allow-rename off
