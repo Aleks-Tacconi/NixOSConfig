@@ -1,14 +1,30 @@
 {
-  config,
   pkgs,
   lib,
-  inputs,
   ...
 }:
 
 {
-  home.packages = with pkgs; [
-    neovim
+  home.packages = [
+    (pkgs.neovim.override {
+      withPython3 = true;
+      extraPython3Packages =
+        ps: with ps; [
+          pynvim
+          jupyter-client
+          nbformat
+          pyperclip
+          pillow
+          cairosvg
+          ipykernel
+        ];
+      wrapperArgs = [
+        "--suffix"
+        "PATH"
+        ":"
+        (lib.makeBinPath [ pkgs.imagemagick ])
+      ];
+    })
   ];
 
   home.file.".local/share/applications/nvim.desktop".text = ''
